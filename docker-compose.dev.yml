@@ -1,0 +1,27 @@
+
+services:
+  backend:
+    image: fde-backend:v2
+    container_name: fde-backend-dev
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: development
+    restart: unless-stopped
+    networks:
+      - fde-network
+
+  frontend:
+    image: fde-frontend:v2
+    container_name: fde-frontend-dev
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - fde-network
+
+networks:
+  fde-network:
+    driver: bridge
